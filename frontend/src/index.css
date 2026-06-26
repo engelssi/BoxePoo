@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@keyframes punch-hit-flash {
+  0% { background-color: rgba(239, 68, 68, 0); }
+  10% { background-color: rgba(239, 68, 68, 0.45); }
+  100% { background-color: rgba(239, 68, 68, 0); }
+}
+
+.hit-flash {
+  animation: punch-hit-flash 0.3s ease-out;
+}
+
+@keyframes block-flash {
+  0% { background-color: rgba(59, 130, 246, 0); }
+  20% { background-color: rgba(59, 130, 246, 0.3); }
+  100% { background-color: rgba(59, 130, 246, 0); }
+}
+
+.block-flash {
+  animation: block-flash 0.25s ease-out;
+}
+
+.crt-scanner::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 20;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
